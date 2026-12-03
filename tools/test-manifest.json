@@ -16,9 +16,10 @@
         "com.aliyun.odps.kafka.connect.converter.JsonRecordConverterTest",
         "com.aliyun.odps.kafka.connect.converter.RecordConverterBuilderTest",
         "com.aliyun.odps.kafka.connect.sink.BufferedWriterEmptyWindowFlushTest",
-        "com.aliyun.odps.kafka.connect.utils.ConverterHelperTest"
+        "com.aliyun.odps.kafka.connect.utils.ConverterHelperTest",
+        "com.aliyun.odps.kafka.connect.utils.OdpsUtilsAccountTest"
       ],
-      "min_tests": 76
+      "min_tests": 81
     },
     "integration": {
       "classes": [

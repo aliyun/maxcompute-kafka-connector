@@ -3,7 +3,7 @@ package com.aliyun.odps.kafka.connect;
 import java.util.Map;
 import java.util.TimeZone;
 
-import com.aliyun.odps.account.Account;
+import com.aliyun.odps.kafka.connect.account.AccountType;
 import org.apache.kafka.common.config.AbstractConfig;
 import org.apache.kafka.common.config.ConfigDef;
 import org.apache.kafka.common.config.ConfigDef.Importance;
@@ -39,8 +39,12 @@ public enum ConfigParameter {
 
     ROLE_NAME("role_name", "", HIGH, "Role name for STS"),
 
-    ACCOUNT_TYPE("account_type", Account.AccountProvider.ALIYUN.toString(), HIGH,
-        "Account type: STS Authorization (STS) or Primary Alibaba Cloud Account (ALIYUN)"),
+    ASSUME_ROLE_ARN("assume_role_arn", "", MEDIUM,
+        "AKLESS only. RAM role to assume with the AKLESS credentials (e.g. RRSA); empty uses them directly"),
+
+    ACCOUNT_TYPE("account_type", AccountType.ALIYUN.toString(), HIGH,
+        "Account type: STS Authorization (STS), Primary Alibaba Cloud Account (ALIYUN) "
+            + "or Alibaba Cloud default credentials chain, e.g. RRSA (AKLESS)"),
 
     // 11 hour
     CLIENT_TIMEOUT_MS("client_timeout_ms", LONG,
