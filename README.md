@@ -159,13 +159,14 @@ mvn test -Pintegration-tests -Dtest=TestMaxComputeSinkConnectorIntegration
 	"project": "project",
 	"schema":"",
 	"table": "your_table",
-	"account_type": "account type (STS or ALIYUN)",
+	"account_type": "account type (STS, ALIYUN or AKLESS)",
 	"access_id": "access id",
 	"access_key": "access key",
 	"account_id": "account id for sts",
 	"sts.endpoint": "sts endpoint",
 	"region_id": "region id for sts",
 	"role_name": "role name for sts",
+	"assume_role_arn": "role to assume with AKLESS credentials (optional)",
 	"client_timeout_ms": "STS Token valid period (ms)",
 	"format": "TEXT",
 	"csv_delimiter": "\t",
@@ -189,9 +190,13 @@ mvn test -Pintegration-tests -Dtest=TestMaxComputeSinkConnectorIntegration
 - project：MaxCompute表所在的project。
 - schema: 适用于带有schema层级的project,默认为""
 - table：要写入的MaxCompute表。
-- account_type：MaxCompute鉴权方式，选项为STS或ALIYUN，默认ALIYUN。
+- account_type：MaxCompute鉴权方式，选项为STS、ALIYUN或AKLESS，默认ALIYUN。AKLESS使用阿里云凭据SDK的默认凭据链获取临时凭据，
+  ACK开启RRSA后集群注入的环境变量（`ALIBABA_CLOUD_ROLE_ARN`、`ALIBABA_CLOUD_OIDC_PROVIDER_ARN`、`ALIBABA_CLOUD_OIDC_TOKEN_FILE`）无需额外配置；
+  也支持`ALIBABA_CLOUD_ECS_METADATA`（ECS实例RAM角色名）、`ALIBABA_CLOUD_CREDENTIALS_URI`等。
 - access_id和access_key：若account_type为ALIYUN，则这两项配置为用户的access_id和access_key。否则保持为空即可，但不能不配置这两项。
 - account_id、region_id、role_name和client_timeout_ms：生成STS Token所需信息。若account_type为STS，则如实配置。否则可以不配置。
+- assume_role_arn：仅AKLESS生效，可选。配置后用默认凭据链拿到的凭据（如RRSA）调用STS AssumeRole扮演该角色再访问MaxCompute，
+  典型用于跨账号。目标角色的信任策略需允许来源角色扮演，STS地址使用sts.endpoint（VPC内可配置为`sts-vpc.<region>.aliyuncs.com`）。
 - client_timeout_ms：刷新STS Token的时间间隔，单位为毫秒，默认值为11小时对应的毫秒数。
 - sts.endpoint：可选配置，保持默认即可。
 - format：消息的格式，详细解释见官方文档，可选值为TEXT、BINARY与CSV，默认TEXT。
